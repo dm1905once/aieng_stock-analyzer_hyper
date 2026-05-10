@@ -1,0 +1,21 @@
+<div class="step-text">
+<h5 id="description">Description</h5><p style="text-align: start">In the previous stage, you retrieved technical indicators and had the model analyze them. However, the model's analysis was limited to its built-in knowledge and the raw data returned by the API. In this stage, you'll enhance the model's analytical capabilities by equipping it with the <code class="java">code interpreter</code> tool.</p><p style="text-align: start">The code interpreter allows the model to write and execute Python code in a sandboxed environment. This enables data analysis — the model can parse JSON responses, perform mathematical calculations, compute custom metrics, compare values, identify patterns, and even generate visualizations. For financial analysis, this means the model can calculate precise percentage changes, identify crossover points between moving averages, compute volatility metrics, and perform statistical analysis.</p><p style="text-align: start">By combining the Alpha Vantage MCP server for data retrieval with the code interpreter for analysis, you're creating a more capable application that can gather data and perform computational analysis on its own. This is a common pattern used in production AI applications for tasks like financial modeling, scientific research, and data-driven decision-making.</p><h5 id="objectives">Objectives</h5><ul><li><p>Add the code interpreter tool to your <code class="java">tools</code> array.</p></li><li><p>Modify your prompt to explicitly instruct the model to use the code interpreter for data analysis. Replace the previous input with:</p><pre><code class="java">## Task
+Retrieve monthly stock data for 'AAPL' (last 3 months), then analyze with code_interpreter.
+
+## Steps
+1. **Retrieve**: TOOL_CALL(tool_name="TIME_SERIES_MONTHLY", arguments={"symbol": "AAPL", "outputsize": "compact"})
+
+2. **Analyze** (Python code_interpreter) — Calculate:
+   - Price trend (% change month-over-month)
+   - 3-month SMA and price position relative to it
+   - Volatility (standard deviation of monthly returns)
+   - Simple momentum score (positive/negative trend direction)
+
+3. **Output** for non-technical investor:
+   - Summary: trend direction + strength
+   - Risk level (Low/Moderate/High) based on volatility
+   - 2-3 plain-language recommendations
+
+## Constraint
+No jargon — explain findings simply.</code></pre></li><li><p>Continue to print the <code class="java">response.output</code> object for validation and debugging.</p></li></ul><div class="alert alert-primary"><p>Note that the execution might take some time to finish since the model may need to make multiple requests to the MCP server to gather all the necessary data and run the code interpreter tool.</p></div>
+</div>

@@ -1,0 +1,24 @@
+<div class="step-text">
+<h5 id="description">Description</h5><p style="text-align: start">Now that you've successfully integrated the Alpha Vantage MCP server and retrieved basic stock data, it's time to perform more advanced analysis. <strong>Technical analysis</strong> is a method of evaluating securities by analyzing statistical trends from trading activity, such as price movement and volume. It uses mathematical indicators derived from historical data to identify trends, measure momentum, spot potential entry and exit points, and assess risk. Common indicators include <a href="https://www.investopedia.com/terms/r/rsi.asp" rel="noopener noreferrer nofollow" target="_blank">RSI</a> (Relative Strength Index) for overbought and oversold conditions, <a href="https://www.investopedia.com/terms/s/sma.asp" rel="noopener noreferrer nofollow" target="_blank">SMA</a> (Simple Moving Average) for trend direction, and <a href="https://www.investopedia.com/terms/b/bollingerbands.asp" rel="noopener noreferrer nofollow" target="_blank">Bollinger Bands</a> for volatility assessment.</p><p style="text-align: start">In this stage, you'll instruct the model to retrieve multiple technical indicators (RSI, multiple SMAs, and Bollinger Bands) alongside monthly time series data and combine them into an actionable investment report. The key challenge here is crafting a comprehensive prompt. It should guide the model to make multiple tool calls with appropriate parameters, analyze the retrieved data as a whole, and present findings in a clear, actionable format.</p><p style="text-align: start">This is a practical use case where AI agents can independently gather complex financial data and provide decision support—something that would traditionally require manual analysis across multiple tools and datasets.</p><h5 id="objectives">Objectives</h5><ul><li><p>Modify your prompt to request monthly time series data for 'AAPL' (using <code class="java">TIME_SERIES_MONTHLY</code> instead of daily data).</p></li><li><p>You'll extend the prompt to retrieve the following technical indicators with these specific parameters:</p><ol><li><p>RSI with <code class="java">interval: "monthly"</code>, <code class="java">time_period: 14</code>, and <code class="java">series_type: "close"</code></p></li><li><p>SMA (20-period) with <code class="java">interval: "monthly"</code>, <code class="java">time_period: 20</code>, and <code class="java">series_type: "close"</code></p></li><li><p>SMA (50-period) with <code class="java">interval: "monthly"</code>, <code class="java">time_period: 50</code>, and <code class="java">series_type: "close"</code></p></li><li><p>BBANDS (Bollinger Bands) with <code class="java">interval: "monthly"</code>, <code class="java">time_period: 20</code>, and <code class="java">series_type: "close"</code></p></li></ol></li><li><p>Here's the full prompt:</p><pre><code class="java">## Stock Analysis: AAPL
+
+### 1. Data Retrieval
+**Price data:**
+`TOOL_CALL(tool_name="TIME_SERIES_MONTHLY", arguments={"symbol": "AAPL", "outputsize": "compact"})`
+
+**Technical indicators:**
+- `TOOL_CALL(tool_name="RSI", arguments={"symbol": "AAPL", "interval": "monthly", "time_period": 14, "series_type": "close"})`
+- `TOOL_CALL(tool_name="SMA", arguments={"symbol": "AAPL", "interval": "monthly", "time_period": 20, "series_type": "close"})`
+- `TOOL_CALL(tool_name="SMA", arguments={"symbol": "AAPL", "interval": "monthly", "time_period": 50, "series_type": "close"})`
+- `TOOL_CALL(tool_name="BBANDS", arguments={"symbol": "AAPL", "interval": "monthly", "time_period": 20, "series_type": "close"})`
+
+### 2. Analysis
+Provide investor-friendly assessment of:
+- **Trend &amp; momentum**: RSI status, price vs moving averages
+- **Signals**: Oversold/overbought, MA crossovers, Bollinger Band position
+- **Risk level**: Low/Moderate/High based on volatility
+
+### 3. Recommendation
+Clear **buy/hold/sell** with brief reasoning (2-3 sentences).
+
+*Use plain language — no unexplained jargon.*</code></pre></li><li><p>Continue to print the <code class="java">response.output</code> object for validation and debugging purposes.</p></li></ul>
+</div>

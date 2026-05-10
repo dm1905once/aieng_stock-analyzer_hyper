@@ -1,0 +1,17 @@
+type: edu
+files:
+  - name: main.py
+    visible: true
+    learner_created: false
+  - name: instructions.txt
+    visible: true
+    learner_created: false
+  - name: test/__init__.py
+    learner_created: false
+  - name: test/tests.py
+    learner_created: false
+  - name: tests.py
+    learner_created: false
+feedback_link: https://hyperskill.org/projects/558/stages/3189/implement#comment
+status: Solved
+record: -1

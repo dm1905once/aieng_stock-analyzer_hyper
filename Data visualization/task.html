@@ -1,0 +1,22 @@
+<div class="step-text">
+<h5 id="description">Description</h5><p style="text-align: start">Previously, you equipped the model with the code interpreter tool to perform computational analysis on financial data. In this final stage, you'll take it a step further by having the model generate visualizations to illustrate the analysis results. Visual representations of data — such as line charts showing price trends, indicators plotted over time, or comparison graphs — make complex financial information much more accessible and actionable.</p><p style="text-align: start">The code interpreter can use Python libraries, such as matplotlib, to create charts and save them as files within its sandboxed container. When the model generates a visualization, it references the file through an annotation in its response. You can then retrieve this file using the container ID and file ID from the annotation, allowing you to save the visualization locally or display it to users. This pattern is essential for building AI applications that need to present analytical results visually, such as dashboards, reports, or data exploration tools.</p><h5 id="objectives">Objectives</h5><ul><li><p>Modify your prompt to instruct the model to generate visualizations:</p><pre><code class="java">## Stock Analysis Task
+
+### 1. Data Retrieval
+Retrieve monthly time series data for **'AAPL'** (latest 3 months) using:
+`TOOL_CALL(tool_name="TIME_SERIES_MONTHLY", arguments={"symbol": "AAPL", "outputsize": "compact"})`
+
+### 2. Analysis (using code_interpreter) (REQUIRED)
+- Calculate month-over-month price changes (%)
+- Identify trend direction (up/down/sideways)
+- Compute key metrics: avg closing price, volatility, volume trends
+
+### 3. Visualization (REQUIRED)
+Generate using `code_interpreter`:
+- **Price chart**: Monthly OHLC data
+- **Volume chart**: Trading volume per month
+
+Ensure charts have clear titles, labels, and legends.
+
+### 4. Summary
+Provide a brief trend assessment with key insights.</code></pre></li><li><p>After printing <code class="java">response.output</code>, add code to extract and save the generated visualization:</p><ul><li><p>Parse the response object to find the <code class="java">container_id</code> and <code class="java">file_id</code> from the <code class="java">AnnotationContainerFileCitation</code> in the message content.</p></li><li><p>Use <code class="java">client.containers.files.content.retrieve()</code> to download the file content.</p></li><li><p>Save it locally as <code class="java">stock_image.png</code>.</p></li></ul></li></ul><h5 id="examples">Examples</h5><p>Example 1: Data visualization</p><p style="text-align: center"><picture><source media="(max-width: 480px)" srcset="https://ucarecdn.com/206f1bc6-480a-4d4b-a647-a50c92634bd0/-/stretch/off/-/resize/480x/-/format/webp/ 1x,https://ucarecdn.com/206f1bc6-480a-4d4b-a647-a50c92634bd0/-/stretch/off/-/resize/960x/-/format/webp/ 2x,https://ucarecdn.com/206f1bc6-480a-4d4b-a647-a50c92634bd0/-/stretch/off/-/resize/1440x/-/format/webp/ 3x" type="image/webp"/><source media="(max-width: 800px)" srcset="https://ucarecdn.com/206f1bc6-480a-4d4b-a647-a50c92634bd0/-/stretch/off/-/resize/800x/-/format/webp/ 1x,https://ucarecdn.com/206f1bc6-480a-4d4b-a647-a50c92634bd0/-/stretch/off/-/resize/1600x/-/format/webp/ 2x,https://ucarecdn.com/206f1bc6-480a-4d4b-a647-a50c92634bd0/-/stretch/off/-/resize/2400x/-/format/webp/ 3x" type="image/webp"/><source srcset="https://ucarecdn.com/206f1bc6-480a-4d4b-a647-a50c92634bd0/-/stretch/off/-/resize/1100x/-/format/webp/ 1x,https://ucarecdn.com/206f1bc6-480a-4d4b-a647-a50c92634bd0/-/stretch/off/-/resize/2200x/-/format/webp/ 2x,https://ucarecdn.com/206f1bc6-480a-4d4b-a647-a50c92634bd0/-/stretch/off/-/resize/3000x/-/format/webp/ 3x" type="image/webp"/><img alt="Code interpreter visualization for the data." height="397" src="https://ucarecdn.com/206f1bc6-480a-4d4b-a647-a50c92634bd0/" width="800"/></picture></p>
+</div>
