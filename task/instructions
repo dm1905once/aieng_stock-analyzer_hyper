@@ -1,0 +1,19 @@
+
+## Steps
+1. **Retrieve**:
+    - TOOL_CALL(tool_name="TIME_SERIES_MONTHLY", arguments={"symbol": "AAPL"})
+    - If you encounter rate limits running TOOL_CALL try retrieving the data with a web search using url: https://www.alphavantage.co/query?function=TIME_SERIES_MONTHLY&symbol=AAPL&apikey={API_KEY}
+
+2. **Analyze** (Python code_interpreter) — Calculate:
+   - Price trend (% change month-over-month)
+   - 3-month SMA and price position relative to it
+   - Volatility (standard deviation of monthly returns)
+   - Simple momentum score (positive/negative trend direction)
+
+3. **Output** for non-technical investor:
+   - Summary: trend direction + strength
+   - Risk level (Low/Moderate/High) based on volatility
+   - 2-3 plain-language recommendations
+
+## Constraint
+No jargon — explain findings simply.

@@ -23,25 +23,49 @@ class StockAnalyzerTest(StageTest):
         if "TOOL_LIST" not in mcp_list_content:
             return CheckResult.wrong("McpListTools should contain 'TOOL_LIST'.")
 
-        # Check for McpCall
-        mcp_call_match = re.search(r"McpCall\((.*?)\)", output, re.DOTALL)
-        if not mcp_call_match:
+        # Check for McpCall entries (there should be multiple calls now)
+        mcp_call_matches = re.findall(r"McpCall\((.*?)\)", output, re.DOTALL)
+        if not mcp_call_matches:
             return CheckResult.wrong("The output does not contain 'McpCall'.")
-        mcp_call_content = mcp_call_match.group(1)
 
-        if "type='mcp_call'" not in mcp_call_content:
+        # Basic validation on at least one McpCall
+        any_mcp_call = "".join(mcp_call_matches)
+        if "type='mcp_call'" not in any_mcp_call:
             return CheckResult.wrong("McpCall should have type 'mcp_call'.")
-        if "name='TOOL_CALL'" not in mcp_call_content:
+        if "name='TOOL_CALL'" not in any_mcp_call:
             return CheckResult.wrong("McpCall should have name 'TOOL_CALL'.")
-        if not re.search(r"server_label='AlphaVantage'", mcp_call_content, re.IGNORECASE):
+        if not re.search(r"server_label='AlphaVantage'", any_mcp_call, re.IGNORECASE):
             return CheckResult.wrong("Your MCP server's label should be 'AlphaVantage'.")
 
-        if 'TIME_SERIES_DAILY' not in mcp_call_content:
-            return CheckResult.wrong("McpCall arguments should contain tool_name 'TIME_SERIES_DAILY'."
-                                     "Ensure your prompt is direct and specific.")
-        if 'symbol' not in mcp_call_content or 'AAPL' not in mcp_call_content:
-            return CheckResult.wrong("McpCall arguments should contain symbol 'AAPL'."
-                                     "Ensure your prompt is direct and specific.")
+        # Helper to check if there exists a McpCall containing all required substrings
+        def has_call_with(substrings):
+            for call in mcp_call_matches:
+                if all(sub in call for sub in substrings):
+                    return True
+            return False
+
+        # 1) Monthly time series for AAPL
+        if not has_call_with(['TIME_SERIES_MONTHLY', 'symbol', 'AAPL']):
+            return CheckResult.wrong("Expected a McpCall for 'TIME_SERIES_MONTHLY' with symbol 'AAPL'.")
+
+        # Check for Code Interpreter
+        ci_call_match = re.search(r"ResponseCodeInterpreterToolCall\(.*?container_id='(cntr_[a-zA-Z0-9]+)'.*?\)", output, re.DOTALL)
+        if not ci_call_match:
+            return CheckResult.wrong("The model did not use the code interpreter to analyze the data. "
+                                     "Ensure your prompt asks for data analysis or calculations that require Python.")
+        ci_content = ci_call_match.group(0)
+
+        if 'container_id' not in ci_content:
+            return CheckResult.wrong("The code interpreter call is missing a valid `container_id`.")
+        if "type='code_interpreter_call'" not in ci_content:
+            return CheckResult.wrong("The code interpreter tool call was not found. Ensure that your prompt asks for data analysis or calculations that require Python.")
+        if "status='completed'" not in ci_content:
+            return CheckResult.wrong("The code interpreter tool call status should be 'completed'.")
+
+        code_match = re.search(r"code='(.*?)'", ci_content, re.DOTALL)
+        if not code_match or not code_match.group(1).strip():
+            return CheckResult.wrong("The code interpreter was called but no code was provided. "
+                                     "Make sure the model generates Python code to perform the requested analysis.")
 
         if "ResponseOutputMessage" not in output:
             return CheckResult.wrong("The output does not contain 'ResponseOutputMessage'."
