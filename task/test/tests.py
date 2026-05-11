@@ -62,10 +62,26 @@ class StockAnalyzerTest(StageTest):
         if "status='completed'" not in ci_content:
             return CheckResult.wrong("The code interpreter tool call status should be 'completed'.")
 
-        code_match = re.search(r"code='(.*?)'", ci_content, re.DOTALL)
-        if not code_match or not code_match.group(1).strip():
-            return CheckResult.wrong("The code interpreter was called but no code was provided. "
-                                     "Make sure the model generates Python code to perform the requested analysis.")
+
+        # Check for AnnotationContainerFileCitation
+        if "AnnotationContainerFileCitation" not in output:
+            return CheckResult.wrong("The response does not contain an `AnnotationContainerFileCitation`. "
+                                     "Ensure that the model generates a file to visualize the data.")
+
+        citation_match = re.search(r"AnnotationContainerFileCitation\((.*?)\)", output, re.DOTALL)
+        if not citation_match:
+            return CheckResult.wrong("Failed to parse `AnnotationContainerFileCitation` from the output.")
+
+        citation_content = citation_match.group(1)
+
+        if "file_id='cfile_" not in citation_content:
+            return CheckResult.wrong("The citation is missing a valid `file_id`. It should start with 'cfile_'.")
+
+        if not re.search(r"filename='.*?\.png'", citation_content):
+            return CheckResult.wrong("The citation filename must end with '.png'.")
+
+        if "type='container_file_citation'" not in citation_content:
+            return CheckResult.wrong("The citation type must be 'container_file_citation'.")
 
         if "ResponseOutputMessage" not in output:
             return CheckResult.wrong("The output does not contain 'ResponseOutputMessage'."

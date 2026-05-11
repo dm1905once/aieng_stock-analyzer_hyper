@@ -3,31 +3,7 @@ files:
   - name: main.py
     visible: true
     learner_created: false
-  - name: salida_1778421340
-    visible: true
-    learner_created: false
-  - name: salida_1778421715.json
-    visible: true
-    learner_created: false
   - name: instructions
-    visible: true
-    learner_created: false
-  - name: salida_1778422358.json
-    visible: true
-    learner_created: false
-  - name: salida_1778422974.json
-    visible: true
-    learner_created: false
-  - name: salida_1778423124.json
-    visible: true
-    learner_created: false
-  - name: salida_1778423407.json
-    visible: true
-    learner_created: false
-  - name: salida_1778423483.json
-    visible: true
-    learner_created: false
-  - name: salida_1778423542.json
     visible: true
     learner_created: false
   - name: salida_1778423904.json
@@ -45,6 +21,10 @@ files:
   - name: tests.py
     visible: true
     learner_created: false
+  - name: ' stock_image.png'
+    visible: true
+    is_binary: true
+    learner_created: true
 feedback_link: https://hyperskill.org/projects/558/stages/3192/implement#comment
 status: Unchecked
 record: -1
