@@ -26,5 +26,9 @@ files:
     is_binary: true
     learner_created: true
 feedback_link: https://hyperskill.org/projects/558/stages/3192/implement#comment
-status: Unchecked
+status: Solved
+feedback:
+  message: Well done! You've finished the project. Select a new project on <a href="https://hyperskill.org/projects">Hyperskill</a>
+    to continue learning.
+  time: "Mon, 11 May 2026 02:20:38 UTC"
 record: -1
